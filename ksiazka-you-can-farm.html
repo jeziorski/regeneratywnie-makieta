@@ -11,6 +11,8 @@
 font-family:var(--rgn-sans);font-size:17px;line-height:1.65;color:var(--rgn-ink);background:var(--rgn-paper);overflow-x:clip;-webkit-font-smoothing:antialiased}
 .rgn-page *,.rgn-page *::before,.rgn-page *::after{box-sizing:border-box}
 .rgn-page img{max-width:100%;height:auto}
+/* motyw zdejmuje podkreslenie linkow; linki bez wlasnej reguly zostaja podkreslone jak w przegladarce */
+.rgn-page :where(a){text-decoration:underline}
 .rgn-t-ycf{--bk:#0E4B2B;--bk-on:#FFFFFF;--bk-deep:#0E4B2B;--bk-acc:#86CC86;--bk-acc-on:#0E4B2B;--bk-mid:#86CC86;--bk-soft:#E7F7E7}
 .rgn-t-dg{--bk:#287B9C;--bk-on:#FFFFFF;--bk-deep:#3D657F;--bk-acc:#3FBCEF;--bk-acc-on:#0B2533;--bk-mid:#3FBCEF;--bk-soft:#E4F4FB}
 .rgn-t-rzp{--bk:#43261D;--bk-on:#FFFFFF;--bk-deep:#43261D;--bk-acc:#EADBD3;--bk-acc-on:#43261D;--bk-mid:#6A4E45;--bk-soft:#F4EDE9}
@@ -418,25 +420,76 @@ font-family:var(--rgn-sans);font-size:17px;line-height:1.65;color:var(--rgn-ink)
 .rgn-doc__body ol,.rgn-doc__body ul{margin:0 0 1em;padding-left:1.4em;display:grid;gap:8px}
 .rgn-doc__body li::marker{color:var(--rgn-brand);font-weight:700}
 .rgn-doc__body a{overflow-wrap:anywhere}
+
+/* runda 5: okienko warsztatow, klauzula formularza, blog, przejscia miedzy stronami */
+.rgn-page .rgn-pop{border:0;padding:0;border-radius:var(--rgn-r);max-width:min(520px,calc(100vw - 32px));background:var(--rgn-white);color:var(--rgn-ink);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.rgn-page .rgn-pop::backdrop{background:rgba(28,38,48,.6)}
+.rgn-pop__in{position:relative;padding:clamp(28px,5vw,44px)}
+.rgn-pop .rgn-eyebrow{color:var(--rgn-brand);margin-bottom:10px}
+.rgn-pop .rgn-h3{font-size:clamp(1.6rem,3vw,2rem);margin-bottom:14px;padding-right:36px}
+.rgn-pop .rgn-btns{margin-top:22px}
+.rgn-page .rgn-pop__x{position:absolute;top:14px;right:14px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--rgn-paper);color:var(--rgn-ink);cursor:pointer}
+.rgn-pop__x svg{width:20px;height:20px}
+.rgn-page .rgn-pop .rgn-btn--ghost{color:var(--rgn-brand-dark)}
+@media (prefers-reduced-motion:no-preference){.rgn-page .rgn-pop[open]{animation:rgn-pop-in .28s ease-out}}
+@keyframes rgn-pop-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rgn-clause{font-size:.88rem;color:var(--rgn-muted);margin:6px 0 20px}
+.rgn-posts{list-style:none;margin:0;padding:0;display:grid;gap:40px 32px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.rgn-post{display:flex;flex-direction:column;gap:10px;position:relative}
+.rgn-post__img{display:block;border-radius:24px;overflow:hidden;aspect-ratio:16/10;background:var(--rgn-paper-2)}
+.rgn-page .rgn-post__img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.rgn-post:hover .rgn-post__img img{transform:scale(1.04)}
+.rgn-post__meta{display:flex;gap:12px;align-items:center;margin:8px 0 0;font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--rgn-brand)}
+.rgn-post__meta time{color:var(--rgn-muted);font-weight:500;letter-spacing:0;text-transform:none}
+.rgn-page .rgn-post .rgn-h3 a{color:var(--rgn-brand-dark);text-decoration:none}
+.rgn-page .rgn-post .rgn-h3 a::after{content:"";position:absolute;inset:0}
+.rgn-page .rgn-post .rgn-h3 a:hover{text-decoration:underline}
+.rgn-post__ex{margin:0;color:var(--rgn-muted)}
+.rgn-art{padding-block:clamp(40px,6vw,80px)}
+.rgn-art__in{max-width:calc(46rem + 2*var(--wp--spacing--side))}
+.rgn-art .rgn-h1{font-size:clamp(2.1rem,4.6vw,3.4rem);color:var(--rgn-brand-dark);margin-top:12px}
+.rgn-page .rgn-art__img{display:block;width:100%;aspect-ratio:15/8;object-fit:cover;border-radius:var(--rgn-r);margin:32px 0}
+.rgn-art__body{font-size:1.08rem}
+.rgn-art__body p{margin:0 0 1.1em}
+.rgn-art__body h2{font-family:var(--rgn-serif);font-weight:600;font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.2;margin:1.6em 0 .6em;color:var(--rgn-brand-dark)}
+.rgn-art__body h3{font-family:var(--rgn-serif);font-weight:600;font-size:1.3rem;margin:1.4em 0 .5em}
+.rgn-art__body ul,.rgn-art__body ol{margin:0 0 1.1em;padding-left:1.4em;display:grid;gap:6px}
+.rgn-art__body li::marker{color:var(--rgn-brand)}
+.rgn-art__body a{color:var(--rgn-brand);text-decoration:underline;text-underline-offset:3px}
+.rgn-art__body blockquote{margin:1.6em 0;padding:4px 0 4px 24px;border-left:4px solid var(--rgn-sky);font-family:var(--rgn-serif);font-size:1.3rem;line-height:1.4}
+.rgn-art__body blockquote p{margin:0}
+.rgn-art__body img{border-radius:20px}
+.rgn-art__back{margin:40px 0 0;font-weight:600}
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:no-preference){::view-transition-old(root){animation:rgn-vt-out .18s ease-in both}::view-transition-new(root){animation:rgn-vt-in .26s ease-out both}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@keyframes rgn-vt-out{to{opacity:0}}
+@keyframes rgn-vt-in{from{opacity:0;transform:translateY(10px)}}
+.rgn-header{view-transition-name:rgn-header}
+/* motyw Hello Elementor ustawia button{white-space:nowrap}: zakladki i przyciski z dlugim tekstem musza sie lamac */
+.rgn-page .rgn-pick__tab,.rgn-page .rgn-btn{white-space:normal}
+.rgn-clause{margin-bottom:20px}
 </style></head>
 <body>
-<!-- MAKIETA-START --><style>body{margin:0}</style><div class="rgn-mk" role="note"><span><b>Makieta</b> propozycji redesignu regeneratywnie.pl (Webly Mate, 21.10.2026). Przyciski „Kup” prowadzą do prawdziwego koszyka.</span><span><a href="index.html">Strona główna</a> · <a href="ksiazki.html">Książki</a> · <a href="sklep.html">Sklep</a> · <a href="wydawnictwo.html">Wydawnictwo</a> · <a href="gospodarstwo.html">Gospodarstwo</a> · <a href="kontakt.html">Kontakt</a> · <a href="regulamin-sklepu.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Polityka prywatności</a> · <b>You Can Farm</b> · <a href="ksiazka-dochodowe-gospodarstwo.html">Dochodowe gospodarstwo</a> · <a href="ksiazka-rolnictwo-zawod-przyszlosci.html">Rolnictwo, zawód przyszłości</a> · <a href="ksiazka-taniec-na-zyznej-ziemi.html">Taniec na żyznej ziemi</a> · <a href="ksiazka-wszystko-co-robie-jest-nielegalne.html">Wszystko, co robię, jest nielegalne</a></span></div><!-- MAKIETA-END -->
+<!-- MAKIETA-START --><style>body{margin:0}</style><div class="rgn-mk" role="note"><span><b>Makieta</b> propozycji redesignu regeneratywnie.pl (Webly Mate, 21.10.2026). Przyciski „Kup” prowadzą do prawdziwego koszyka.</span><span><a href="index.html">Strona główna</a> · <a href="ksiazki.html">Książki</a> · <a href="sklep.html">Sklep</a> · <a href="wydawnictwo.html">Wydawnictwo</a> · <a href="gospodarstwo.html">Gospodarstwo</a> · <a href="kontakt.html">Kontakt</a> · <a href="warsztaty.html">Warsztaty</a> · <a href="blog.html">Blog</a> · <a href="wpis.html">Wpis</a> · <a href="regulamin-sklepu.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Polityka prywatności</a> · <b>You Can Farm</b> · <a href="ksiazka-dochodowe-gospodarstwo.html">Dochodowe gospodarstwo</a> · <a href="ksiazka-rolnictwo-zawod-przyszlosci.html">Rolnictwo, zawód przyszłości</a> · <a href="ksiazka-taniec-na-zyznej-ziemi.html">Taniec na żyznej ziemi</a> · <a href="ksiazka-wszystko-co-robie-jest-nielegalne.html">Wszystko, co robię, jest nielegalne</a></span></div><!-- MAKIETA-END -->
 <div class="rgn-page rgn-t-ycf">
 <a class="rgn-skip" href="#rgn-main">Przejdź do treści</a>
 <div class="rgn-top"><div class="rgn-wrap"><p class="rgn-top__msg" style="margin:0">Książki Joela Salatina po polsku, prosto od wydawcy</p><nav class="rgn-top__social" aria-label="Kontakt i media społecznościowe"><a href="tel:+48517365503">+48 517 365 503</a><a class="rgn-top__opt" href="https://www.facebook.com/regeneratywnie">Facebook</a><a class="rgn-top__opt" href="https://www.instagram.com/regeneratywnie/">Instagram</a><a class="rgn-top__opt" href="https://www.youtube.com/@regeneratywnie">YouTube</a></nav></div></div>
 <header class="wp-section rgn-header"><div class="rgn-wrap rgn-header__in">
 <a class="rgn-logo" href="index.html" aria-label="regeneratywnie.pl, strona główna"><img src="img/logo.png" alt="" width="237" height="74"></a>
 <nav class="rgn-nav" aria-label="Główne menu"><ul class="rgn-nav__list">
-<li><details class="rgn-dd" data-rgn-dd><summary aria-current="page">Książki <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="rgn-dd__panel"><a class="rgn-dd__item rgn-t-ycf" href="ksiazka-you-can-farm.html"><img src="img/ycf-kolo.png" alt="" width="52" height="52" loading="lazy"><span class="rgn-dd__t">You Can Farm<span class="rgn-dd__s">Jak założyć i prowadzić dochodowe gospodarstwo</span></span><span class="rgn-dd__p">85,00 zł</span></a><a class="rgn-dd__item rgn-t-dg" href="ksiazka-dochodowe-gospodarstwo.html"><img src="img/dg-kolo.png" alt="" width="52" height="52" loading="lazy"><span class="rgn-dd__t">Dochodowe gospodarstwo<span class="rgn-dd__s">Produkcja, profity, przyjemność</span></span><span class="rgn-dd__p">79,00 zł</span></a><a class="rgn-dd__item rgn-t-rzp" href="ksiazka-rolnictwo-zawod-przyszlosci.html"><img src="img/rzp-kolo.png" alt="" width="52" height="52" loading="lazy"><span class="rgn-dd__t">Rolnictwo, zawód przyszłości<span class="rgn-dd__s">Dla rodzin, które myślą o sukcesji.</span></span><span class="rgn-dd__p">42,00 zł</span></a><a class="rgn-dd__item rgn-t-tnz" href="ksiazka-taniec-na-zyznej-ziemi.html"><img src="img/tnz-sq.jpg" alt="" width="52" height="52" loading="lazy"><span class="rgn-dd__t">Taniec na żyznej ziemi<span class="rgn-dd__s">Czysta rozkosz bycia rolnikiem</span></span><span class="rgn-dd__p">45,00 zł</span></a><a class="rgn-dd__item rgn-t-wnj" href="ksiazka-wszystko-co-robie-jest-nielegalne.html"><img src="img/wnj-sq.jpg" alt="" width="52" height="52" loading="lazy"><span class="rgn-dd__t">Wszystko, co robię, jest nielegalne<span class="rgn-dd__s">Relacje z frontu walki z żywnością</span></span><span class="rgn-dd__p">49,00 zł</span></a><a class="rgn-dd__all" href="ksiazki.html">Wszystkie książki w sklepie</a></div></details></li>
+<li><details class="rgn-dd" data-rgn-dd><summary aria-current="page">Książki <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="rgn-dd__panel"><a class="rgn-dd__item rgn-t-ycf" href="ksiazka-you-can-farm.html"><img src="img/ycf-kolo.png" alt="" width="52" height="52" loading="lazy"><span class="rgn-dd__t">You Can Farm<span class="rgn-dd__s">Jak założyć i prowadzić dochodowe gospodarstwo</span></span><span class="rgn-dd__p" data-gl-part="dyn-cenamin-136">85,00 zł</span></a><a class="rgn-dd__item rgn-t-dg" href="ksiazka-dochodowe-gospodarstwo.html"><img src="img/dg-kolo.png" alt="" width="52" height="52" loading="lazy"><span class="rgn-dd__t">Dochodowe gospodarstwo<span class="rgn-dd__s">Produkcja, profity, przyjemność</span></span><span class="rgn-dd__p" data-gl-part="dyn-cenamin-240">79,00 zł</span></a><a class="rgn-dd__item rgn-t-rzp" href="ksiazka-rolnictwo-zawod-przyszlosci.html"><img src="img/rzp-kolo.png" alt="" width="52" height="52" loading="lazy"><span class="rgn-dd__t">Rolnictwo, zawód przyszłości<span class="rgn-dd__s">Dla rodzin, które myślą o sukcesji.</span></span><span class="rgn-dd__p" data-gl-part="dyn-cenamin-2740">47,00 zł</span></a><a class="rgn-dd__item rgn-t-tnz" href="ksiazka-taniec-na-zyznej-ziemi.html"><img src="img/tnz-sq.jpg" alt="" width="52" height="52" loading="lazy"><span class="rgn-dd__t">Taniec na żyznej ziemi<span class="rgn-dd__s">Czysta rozkosz bycia rolnikiem</span></span><span class="rgn-dd__p" data-gl-part="dyn-cenamin-2443">49,00 zł</span></a><a class="rgn-dd__item rgn-t-wnj" href="ksiazka-wszystko-co-robie-jest-nielegalne.html"><img src="img/wnj-sq.jpg" alt="" width="52" height="52" loading="lazy"><span class="rgn-dd__t">Wszystko, co robię, jest nielegalne<span class="rgn-dd__s">Relacje z frontu walki z żywnością</span></span><span class="rgn-dd__p" data-gl-part="dyn-cenamin-2115">54,00 zł</span></a><a class="rgn-dd__all" href="ksiazki.html">Wszystkie książki w sklepie</a></div></details></li>
 <li><a class="rgn-nav__a" href="wydawnictwo.html">Wydawnictwo</a></li>
 <li><a class="rgn-nav__a" href="gospodarstwo.html">Gospodarstwo</a></li>
+<li><a class="rgn-nav__a" href="warsztaty.html">Warsztaty</a></li>
+<li><a class="rgn-nav__a" href="blog.html">Blog</a></li>
 <li><a class="rgn-nav__a" href="kontakt.html">Kontakt</a></li>
 </ul></nav>
 <div class="rgn-tools">
 <a class="rgn-icon" href="https://regeneratywnie.pl/?s=" aria-label="Szukaj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
 <a class="rgn-icon" href="https://regeneratywnie.pl/my-account/" aria-label="Moje konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
-<a class="rgn-icon" href="https://regeneratywnie.pl/cart/" aria-label="Koszyk, 0 produktów"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span class="rgn-icon__n" aria-hidden="true">0</span></a>
-<details class="rgn-burger" data-rgn-dd><summary class="rgn-icon" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div class="rgn-drawer"><p class="rgn-drawer__label">Książki</p><ul class="rgn-drawer__list"><li><a class="rgn-t-ycf" href="ksiazka-you-can-farm.html"><img src="img/ycf-kolo.png" alt="" width="44" height="44" loading="lazy">You Can Farm</a></li><li><a class="rgn-t-dg" href="ksiazka-dochodowe-gospodarstwo.html"><img src="img/dg-kolo.png" alt="" width="44" height="44" loading="lazy">Dochodowe gospodarstwo</a></li><li><a class="rgn-t-rzp" href="ksiazka-rolnictwo-zawod-przyszlosci.html"><img src="img/rzp-kolo.png" alt="" width="44" height="44" loading="lazy">Rolnictwo, zawód przyszłości</a></li><li><a class="rgn-t-tnz" href="ksiazka-taniec-na-zyznej-ziemi.html"><img src="img/tnz-sq.jpg" alt="" width="44" height="44" loading="lazy">Taniec na żyznej ziemi</a></li><li><a class="rgn-t-wnj" href="ksiazka-wszystko-co-robie-jest-nielegalne.html"><img src="img/wnj-sq.jpg" alt="" width="44" height="44" loading="lazy">Wszystko, co robię, jest nielegalne</a></li></ul><p class="rgn-drawer__label">Więcej</p><ul class="rgn-drawer__list"><li><a href="wydawnictwo.html">Wydawnictwo</a></li><li><a href="gospodarstwo.html">Gospodarstwo</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a href="https://regeneratywnie.pl/my-account/">Moje konto</a></li></ul></div></details>
+<a class="rgn-icon" data-gl-part="dyn-koszyk" href="https://regeneratywnie.pl/cart/" aria-label="Koszyk, 0 produktów"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span class="rgn-icon__n" aria-hidden="true">0</span></a>
+<details class="rgn-burger" data-rgn-dd><summary class="rgn-icon" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div class="rgn-drawer"><p class="rgn-drawer__label">Książki</p><ul class="rgn-drawer__list"><li><a class="rgn-t-ycf" href="ksiazka-you-can-farm.html"><img src="img/ycf-kolo.png" alt="" width="44" height="44" loading="lazy">You Can Farm</a></li><li><a class="rgn-t-dg" href="ksiazka-dochodowe-gospodarstwo.html"><img src="img/dg-kolo.png" alt="" width="44" height="44" loading="lazy">Dochodowe gospodarstwo</a></li><li><a class="rgn-t-rzp" href="ksiazka-rolnictwo-zawod-przyszlosci.html"><img src="img/rzp-kolo.png" alt="" width="44" height="44" loading="lazy">Rolnictwo, zawód przyszłości</a></li><li><a class="rgn-t-tnz" href="ksiazka-taniec-na-zyznej-ziemi.html"><img src="img/tnz-sq.jpg" alt="" width="44" height="44" loading="lazy">Taniec na żyznej ziemi</a></li><li><a class="rgn-t-wnj" href="ksiazka-wszystko-co-robie-jest-nielegalne.html"><img src="img/wnj-sq.jpg" alt="" width="44" height="44" loading="lazy">Wszystko, co robię, jest nielegalne</a></li></ul><p class="rgn-drawer__label">Więcej</p><ul class="rgn-drawer__list"><li><a href="wydawnictwo.html">Wydawnictwo</a></li><li><a href="gospodarstwo.html">Gospodarstwo</a></li><li><a href="warsztaty.html">Warsztaty</a></li><li><a href="blog.html">Blog</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a href="https://regeneratywnie.pl/my-account/">Moje konto</a></li></ul></div></details>
 </div></div></header>
 <main id="rgn-main">
 <section class="rgn-bhero" aria-labelledby="rgn-h1"><div class="rgn-wrap">
@@ -444,9 +497,9 @@ font-family:var(--rgn-sans);font-size:17px;line-height:1.65;color:var(--rgn-ink)
 <div class="rgn-bhero__grid"><div>
 <p class="rgn-eyebrow">Joel Salatin</p><h1 class="rgn-h1" id="rgn-h1">You Can Farm</h1><p class="rgn-bhero__sub">Jak założyć i prowadzić dochodowe gospodarstwo</p>
 <p class="rgn-lead rgn-bhero__lead">Bestseller rolnictwa regeneratywnego, nazywany biblią każdego małego gospodarstwa. Bez obiecywania kokosów pokazuje, jak zacząć na małą skalę i z ograniczonym budżetem.</p><ul class="rgn-chips" aria-label="Wydanie"><li>450 stron</li><li>Oprawa miękka</li><li>Format B5</li><li>Zdjęcia z polskich gospodarstw</li></ul>
-<div class="rgn-buybox" id="rgn-buy"><span class="rgn-price"><del><span class="rgn-sr">Cena regularna </span>95,00 zł</del><ins><span class="rgn-sr">Cena promocyjna </span>85,00 zł</ins></span><div class="rgn-btns"><a class="rgn-btn rgn-btn--acc" href="https://regeneratywnie.pl/?add-to-cart=136&amp;quantity=1" data-product="136"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>Kup teraz<span class="rgn-sr"> You Can Farm</span></a><a class="rgn-btn rgn-btn--ghost" href="#fragment">Darmowy fragment</a></div></div><p class="rgn-bhero__note">Kup w zestawie: <a href="https://regeneratywnie.pl/checkout/?add-to-cart=136,240">You Can Farm i Dochodowe gospodarstwo</a></p>
+<div class="rgn-buybox" id="rgn-buy"><span class="rgn-price" data-gl-part="dyn-cena-136"><del><span class="rgn-sr">Cena regularna </span>95,00 zł</del><ins><span class="rgn-sr">Cena promocyjna </span>85,00 zł</ins></span><div class="rgn-btns"><a class="rgn-btn rgn-btn--acc" href="https://regeneratywnie.pl/?add-to-cart=136&amp;quantity=1" data-product="136"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>Kup teraz<span class="rgn-sr"> You Can Farm</span></a><a class="rgn-btn rgn-btn--ghost" href="#fragment">Darmowy fragment</a></div></div><p class="rgn-bhero__note">Kup w zestawie: <a href="https://regeneratywnie.pl/checkout/?add-to-cart=136,240">You Can Farm i Dochodowe gospodarstwo</a></p>
 </div>
-<div class="rgn-bcover"><img src="img/ycf-kolo.png" alt="Okładka książki You Can Farm" width="480" height="480" fetchpriority="high"><p class="rgn-bcover__stamp" aria-hidden="true"><span><b>85 zł</b>zamiast 95</span></p></div>
+<div class="rgn-bcover"><img src="img/ycf-kolo.png" alt="Okładka książki You Can Farm" width="480" height="480" fetchpriority="high"><p class="rgn-bcover__stamp" data-gl-part="dyn-pieczatka-136" aria-hidden="true"><span><b>85 zł</b>zamiast 95</span></p></div>
 </div></div></section>
 
 <section class="rgn-sec rgn-sec--soft" aria-labelledby="rgn-q-h"><div class="rgn-wrap">
@@ -488,16 +541,16 @@ font-family:var(--rgn-sans);font-size:17px;line-height:1.65;color:var(--rgn-ink)
 
 <section class="rgn-sec rgn-sec--soft" aria-labelledby="rgn-fin-h"><div class="rgn-wrap rgn-final">
 <img src="img/ycf-kolo.png" alt="" width="150" height="150" loading="lazy" style="width:150px;height:150px;border-radius:50%;object-fit:cover">
-<h2 class="rgn-h2" id="rgn-fin-h">Zamów „You Can Farm”</h2><span class="rgn-price"><del><span class="rgn-sr">Cena regularna </span>95,00 zł</del><ins><span class="rgn-sr">Cena promocyjna </span>85,00 zł</ins></span>
+<h2 class="rgn-h2" id="rgn-fin-h">Zamów „You Can Farm”</h2><span class="rgn-price" data-gl-part="dyn-cena-136"><del><span class="rgn-sr">Cena regularna </span>95,00 zł</del><ins><span class="rgn-sr">Cena promocyjna </span>85,00 zł</ins></span>
 <div class="rgn-btns"><a class="rgn-btn" href="https://regeneratywnie.pl/?add-to-cart=136&amp;quantity=1" data-product="136"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>Kup teraz<span class="rgn-sr"> You Can Farm</span></a><a class="rgn-btn rgn-btn--ghost" href="ksiazki.html" style="color:var(--bk-deep)">Wszystkie książki</a></div>
 </div></section>
 
 <section class="rgn-sec rgn-sec--tight" aria-labelledby="rgn-more-h"><div class="rgn-wrap">
 <div class="rgn-head"><h2 class="rgn-h2" id="rgn-more-h">Pozostałe książki Joela Salatina</h2></div>
-<div class="rgn-more"><a class="rgn-mini rgn-t-dg" href="ksiazka-dochodowe-gospodarstwo.html"><img src="img/dg-kolo.png" alt="" width="110" height="110" loading="lazy"><b>Dochodowe gospodarstwo</b><span>79,00 zł</span></a><a class="rgn-mini rgn-t-rzp" href="ksiazka-rolnictwo-zawod-przyszlosci.html"><img src="img/rzp-kolo.png" alt="" width="110" height="110" loading="lazy"><b>Rolnictwo, zawód przyszłości</b><span>42,00 zł</span></a><a class="rgn-mini rgn-t-tnz" href="ksiazka-taniec-na-zyznej-ziemi.html"><img src="img/tnz-sq.jpg" alt="" width="110" height="110" loading="lazy"><b>Taniec na żyznej ziemi</b><span>45,00 zł</span></a><a class="rgn-mini rgn-t-wnj" href="ksiazka-wszystko-co-robie-jest-nielegalne.html"><img src="img/wnj-sq.jpg" alt="" width="110" height="110" loading="lazy"><b>Wszystko, co robię, jest nielegalne</b><span>49,00 zł</span></a></div>
+<div class="rgn-more"><a class="rgn-mini rgn-t-dg" href="ksiazka-dochodowe-gospodarstwo.html"><img src="img/dg-kolo.png" alt="" width="110" height="110" loading="lazy"><b>Dochodowe gospodarstwo</b><span data-gl-part="dyn-cenamin-240">79,00 zł</span></a><a class="rgn-mini rgn-t-rzp" href="ksiazka-rolnictwo-zawod-przyszlosci.html"><img src="img/rzp-kolo.png" alt="" width="110" height="110" loading="lazy"><b>Rolnictwo, zawód przyszłości</b><span data-gl-part="dyn-cenamin-2740">47,00 zł</span></a><a class="rgn-mini rgn-t-tnz" href="ksiazka-taniec-na-zyznej-ziemi.html"><img src="img/tnz-sq.jpg" alt="" width="110" height="110" loading="lazy"><b>Taniec na żyznej ziemi</b><span data-gl-part="dyn-cenamin-2443">49,00 zł</span></a><a class="rgn-mini rgn-t-wnj" href="ksiazka-wszystko-co-robie-jest-nielegalne.html"><img src="img/wnj-sq.jpg" alt="" width="110" height="110" loading="lazy"><b>Wszystko, co robię, jest nielegalne</b><span data-gl-part="dyn-cenamin-2115">54,00 zł</span></a></div>
 </div></section>
 
-<div class="rgn-sticky" data-rgn-sticky aria-hidden="true"><div class="rgn-wrap"><img src="img/ycf-kolo.png" alt="" width="48" height="48"><div class="rgn-sticky__t"><b>You Can Farm</b><span class="rgn-price"><del><span class="rgn-sr">Cena regularna </span>95,00 zł</del><ins><span class="rgn-sr">Cena promocyjna </span>85,00 zł</ins></span></div><a class="rgn-btn rgn-btn--sm" href="https://regeneratywnie.pl/?add-to-cart=136&amp;quantity=1" data-product="136"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>Kup teraz<span class="rgn-sr"> You Can Farm</span></a></div></div>
+<div class="rgn-sticky" data-rgn-sticky aria-hidden="true"><div class="rgn-wrap"><img src="img/ycf-kolo.png" alt="" width="48" height="48"><div class="rgn-sticky__t"><b>You Can Farm</b><span class="rgn-price" data-gl-part="dyn-cena-136"><del><span class="rgn-sr">Cena regularna </span>95,00 zł</del><ins><span class="rgn-sr">Cena promocyjna </span>85,00 zł</ins></span></div><a class="rgn-btn rgn-btn--sm" href="https://regeneratywnie.pl/?add-to-cart=136&amp;quantity=1" data-product="136"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>Kup teraz<span class="rgn-sr"> You Can Farm</span></a></div></div>
 
 </main>
 <footer class="wp-section rgn-footer" id="kontakt"><div class="rgn-wrap">
@@ -506,10 +559,16 @@ font-family:var(--rgn-sans);font-size:17px;line-height:1.65;color:var(--rgn-ink)
 <div><p class="rgn-footer__h">Książki</p><ul class="rgn-footer__list"><li><a href="ksiazka-you-can-farm.html"><span class="rgn-dot rgn-t-ycf" aria-hidden="true"></span>You Can Farm</a></li><li><a href="ksiazka-dochodowe-gospodarstwo.html"><span class="rgn-dot rgn-t-dg" aria-hidden="true"></span>Dochodowe gospodarstwo</a></li><li><a href="ksiazka-rolnictwo-zawod-przyszlosci.html"><span class="rgn-dot rgn-t-rzp" aria-hidden="true"></span>Rolnictwo, zawód przyszłości</a></li><li><a href="ksiazka-taniec-na-zyznej-ziemi.html"><span class="rgn-dot rgn-t-tnz" aria-hidden="true"></span>Taniec na żyznej ziemi</a></li><li><a href="ksiazka-wszystko-co-robie-jest-nielegalne.html"><span class="rgn-dot rgn-t-wnj" aria-hidden="true"></span>Wszystko, co robię, jest nielegalne</a></li></ul></div>
 <div><p class="rgn-footer__h">Znajdziesz nas</p><ul class="rgn-footer__list"><li><a href="https://www.facebook.com/regeneratywnie">Facebook</a></li><li><a href="https://www.instagram.com/regeneratywnie/">Instagram</a></li><li><a href="https://www.youtube.com/@regeneratywnie">YouTube</a></li><li><a href="https://open.spotify.com/show/5WwHeXsZGEtCesBzMKku4G">Spotify</a></li><li><a href="https://podcasts.apple.com/us/podcast/spotkania-regeneratywne/id1706374444">Apple Podcasts</a></li></ul></div>
 <div><p class="rgn-footer__h">Kontakt</p><address><a href="tel:+48517365503">+48 517 365 503</a><a href="mailto:kontakt@regeneratywnie.pl">kontakt@regeneratywnie.pl</a></address>
-<ul class="rgn-footer__list" style="margin-top:14px"><li><a href="sklep.html">Sklep</a></li><li><a href="wydawnictwo.html">Wydawnictwo</a></li><li><a href="gospodarstwo.html">Gospodarstwo</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></div>
+<ul class="rgn-footer__list" style="margin-top:14px"><li><a href="sklep.html">Sklep</a></li><li><a href="wydawnictwo.html">Wydawnictwo</a></li><li><a href="gospodarstwo.html">Gospodarstwo</a></li><li><a href="warsztaty.html">Warsztaty</a></li><li><a href="blog.html">Blog</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></div>
 </div>
 <div class="rgn-footer__bottom"><span>© 2026 regeneratywnie.pl · Projekt i wdrożenie: <a href="https://danieljeziorski.pl">danieljeziorski.pl</a></span><span><a href="polityka-prywatnosci.html">Polityka prywatności</a> · <a href="regulamin-sklepu.html">Regulamin sklepu</a></span></div>
 </div></footer>
+<dialog class="rgn-pop" data-rgn-pop data-do="2027-10-01" aria-labelledby="rgn-pop-h"><div class="rgn-pop__in">
+<button class="rgn-pop__x" type="button" data-rgn-pop-x aria-label="Zamknij okno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+<p class="rgn-eyebrow">Nowość</p><p class="rgn-h3" id="rgn-pop-h">Warsztaty w naszym gospodarstwie</p>
+<p class="rgn-p">Zapraszamy na warsztaty rolnictwa regeneratywnego. Zostaw kontakt, a odezwiemy się ze szczegółami i terminami.</p>
+<div class="rgn-btns"><a class="rgn-btn" href="warsztaty.html">Zobacz warsztaty</a><button class="rgn-btn rgn-btn--ghost" type="button" data-rgn-pop-x>Może później</button></div>
+</div></dialog>
 </div>
 <script data-wp-block-html="js">
 (function(){
@@ -532,11 +591,20 @@ if(foot)new IntersectionObserver(function(es){inFoot=es[0].isIntersecting;upd();
 root.querySelectorAll('[data-rgn-form]').forEach(function(f){f.addEventListener('submit',function(ev){ev.preventDefault();var first=null;
 f.querySelectorAll('[required]').forEach(function(i){var err=document.getElementById(i.getAttribute('aria-describedby'));var msg='';
 if(i.type==='checkbox'){if(!i.checked)msg='Zaznacz zgodę, żebyśmy mogli wysłać fragment.';}
-else if(!i.value.trim()){msg=i.type==='email'?'Wpisz adres e-mail.':'Wpisz imię.';}
+else if(!i.value.trim()){msg=i.getAttribute('data-msg')||(i.type==='email'?'Wpisz adres e-mail.':'Wpisz imię.');}
+else if(i.type==='tel'&&9>i.value.replace(/[^0-9]/g,'').length){msg='Sprawdź numer telefonu, np. 600 100 200.';}
 else if(i.type==='email'&&!/^[^@ ]+@[^@ ]+[.][^@ ]+$/.test(i.value.trim())){msg='Sprawdź adres e-mail, np. jan@poczta.pl.';}
 i.setAttribute('aria-invalid',msg?'true':'false');if(err)err.textContent=msg;if(msg&&!first)first=i;});
 var s=f.querySelector('.rgn-status');if(first){first.focus();s.textContent='';return;}
-s.textContent='Makieta: tu formularz zapisze Cię do newslettera i wyśle fragment.';});});
+s.textContent=f.getAttribute('data-ok')||'Makieta: tu formularz zapisze Cię do newslettera i wyśle fragment.';});});
+var pop=root.querySelector('[data-rgn-pop]');
+if(pop&&pop.showModal){var K='rgn-pop-warsztaty',pth=location.pathname,off=/warsztaty|koszyk|cart|zamowienie|checkout|moje-konto|my-account/.test(pth)||Date.now()>Date.parse(pop.getAttribute('data-do'));
+var seen=false;try{seen=!!localStorage.getItem(K);}catch(e){seen=true;}
+function shut(){try{localStorage.setItem(K,'1');}catch(e){}if(pop.open)pop.close();}
+pop.querySelectorAll('[data-rgn-pop-x]').forEach(function(b){b.addEventListener('click',shut);});
+pop.addEventListener('close',shut);pop.addEventListener('click',function(ev){if(ev.target===pop)shut();});
+pop.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,'1');}catch(e){}});});
+if(!off&&!seen)setTimeout(function(){if(!document.querySelector('details[open]'))pop.showModal();},4000);}
 })();
 </script>
 </body></html>
